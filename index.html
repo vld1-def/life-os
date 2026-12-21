@@ -342,7 +342,7 @@ input[type=checkbox]{accent-color:var(--green)}
 .pulse:has(.mod-off){grid-template-columns:repeat(2,minmax(0,1fr))}
 .pulse .card{min-width:0;margin:0}
 .pulse #taskInput{min-width:0;flex:1}
-.pulse #taskList{max-height:155px;overflow:auto;overflow-wrap:anywhere}
+.pulse #taskList{max-height:210px;overflow:auto;overflow-wrap:anywhere}
 .pulse .dial{display:grid;place-items:center;background:radial-gradient(circle,#26321955,transparent 72%);border:0;padding:5px}
 #meter{width:min(240px,100%);aspect-ratio:1;display:grid;place-content:center;justify-items:center;position:relative;gap:6px}
 #meter:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--green) var(--pct),#262c30 0);mask:radial-gradient(closest-side,transparent 83%,black 84%),repeating-conic-gradient(transparent 0 2deg,black 2deg 30deg);mask-composite:intersect}
@@ -368,7 +368,7 @@ input[type=checkbox]{accent-color:var(--green)}
 .layout [data-tab=progress],.layout [data-tab=finance]{grid-column:1/-1}
 .layout .card,.pulse .card:not(.dial){border-radius:16px;background:linear-gradient(135deg,#15191d,#0e1114);border:1px solid #272d31}
 #app .card h2{font-size:17px;text-transform:none;color:var(--text);letter-spacing:-.4px}
-.layout .row,.pulse .todo{padding:13px 0}
+.layout .row{padding:13px 0}.pulse .todo{padding:8px 0}
 .layout .bar{height:6px;background:#292f36}
 .layout .row .bar i,.layout #waterBar{background:var(--cyan)!important}
 .layout [data-mod=activity] .row .bar i{background:var(--green)!important}
