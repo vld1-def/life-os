@@ -330,7 +330,31 @@
     .water-btns button.sm{padding:6px 8px; font-size:11px}
   }
 </style>
-</head>
+<style>
+:root{--bg:#080a0c;--stroke:#292e32;--stroke-top:#353b40;--text:#f4f6f7;--muted:#9da7ae;--green:#bdff33;--cyan:#38e5d3;--purple:#b3a3ff;--radius:18px}
+body{background:#080a0c;color:var(--text);font-variant-numeric:tabular-nums}
+.blobs{display:none}
+.glass.card,.gate-inner,dialog{background:#121518;border:1px solid var(--stroke);box-shadow:none;backdrop-filter:none}
+button.acc{background:var(--green);color:#101500;border-color:transparent;font-weight:750}
+button.acc:hover{background:#daff88;color:#111}
+input[type=checkbox]{accent-color:var(--green)}
+.pulse{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:15px}
+.pulse:has(.mod-off){grid-template-columns:repeat(2,minmax(0,1fr))}
+.pulse .card{min-width:0;margin:0}
+.pulse #taskInput{min-width:0;flex:1}
+.pulse #taskList{max-height:155px;overflow:auto;overflow-wrap:anywhere}
+.pulse .dial{display:grid;place-items:center;background:radial-gradient(circle,#26321955,transparent 72%);border:0;padding:5px}
+#meter{width:min(240px,100%);aspect-ratio:1;display:grid;place-content:center;justify-items:center;position:relative;gap:6px}
+#meter:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--green) var(--pct),#262c30 0);mask:radial-gradient(closest-side,transparent 83%,black 84%),repeating-conic-gradient(transparent 0 2deg,black 2deg 30deg);mask-composite:intersect}
+#meter small,#meter span{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+#meter strong{font-size:48px;letter-spacing:-2px;line-height:1.1}
+#seven{display:flex;height:172px;gap:6px;align-items:stretch}
+#seven div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:7px;font-size:11px;color:var(--muted)}
+#seven i{width:70%;max-width:28px;border-radius:5px 5px 1px 1px;background:linear-gradient(var(--cyan),#106a67)}
+#seven div:last-child i{background:var(--green)}
+#seven div:last-child{color:var(--green)}
+@media(max-width:900px){.pulse,.pulse:has(.mod-off){grid-template-columns:1fr;gap:10px}.pulse .dial{order:0}.pulse [data-mod=tasks]{order:1}.pulse .trend{order:2}#meter{width:185px}#seven{height:120px}.pulse:has(.dial.tab-off){display:none}}
+</style></head>
 <body>
 <div class="blobs"><i></i><i></i><i></i></div>
 
@@ -395,6 +419,18 @@
   </div>
 </header>
 
+<section class="pulse">
+  <div class="glass card" data-mod="tasks" data-tab="today">
+    <h2><span class="dot" style="background:var(--purple)"></span>Мої цілі / таски</h2>
+    <div class="flex" style="margin-bottom:8px">
+      <input id="taskInput" placeholder="Нова ціль..." onkeydown="if(event.key==='Enter')addTask()">
+      <button class="acc sm" onclick="addTask()">+</button>
+    </div>
+    <div id="taskList"></div>
+  </div>
+<div class="glass card dial" data-tab="today"><div id="meter"><small id="meterLabel"></small><strong id="meterValue"></strong><span id="meterCaption"></span></div></div>
+<div class="glass card trend" data-tab="today"><h2 id="trendTitle"></h2><div id="seven"></div></div>
+</section>
 <div class="layout">
  <div class="main">
   <!-- ПРОГРЕС -->
@@ -528,14 +564,7 @@
   </div>
 
   <!-- ТАСКИ -->
-  <div class="glass card" data-mod="tasks" data-tab="today">
-    <h2><span class="dot" style="background:var(--purple)"></span>Мої цілі / таски</h2>
-    <div class="flex" style="margin-bottom:8px">
-      <input id="taskInput" placeholder="Нова ціль..." onkeydown="if(event.key==='Enter')addTask()">
-      <button class="acc sm" onclick="addTask()">+</button>
-    </div>
-    <div id="taskList"></div>
-  </div>
+
 
   <!-- МЕНЮ (моб.) -->
   <div class="glass card mobile-only" data-tab="more">
@@ -1503,6 +1532,27 @@ function dayTipHTML(k){
 }
 
 /* ===== РЕНДЕР ===== */
+function renderPulse(){
+  const en=lang==='en', tasks=state.tasks, today=todayKey();
+  const count=mod('tasks')&&tasks.length>0;
+  const done=tasks.filter(t=>t.done).length;
+  const score=dayScore(today);
+  const pct=count?100*done/tasks.length:score;
+  $('meter').style.setProperty('--pct',Math.max(0,Math.min(100,pct||0))+'%');
+  $('meterLabel').textContent=count?(en?'Tasks':'Завдання'):(en?'Today':'Сьогодні');
+  $('meterValue').textContent=count?done+' / '+tasks.length:score==null?'—':score+'%';
+  $('meterCaption').textContent=count?(en?'Completed':'Виконано'):(en?'Day score':'Бал дня');
+  $('trendTitle').textContent=en?'Day score · 7 days':'Бал дня · 7 днів';
+  const chart=$('seven');chart.replaceChildren();
+  for(let i=6;i>=0;i--){
+    const date=new Date();date.setDate(date.getDate()-i);
+    const k=dayKey(date),v=dayScore(k),col=document.createElement('div'),bar=document.createElement('i');
+    bar.style.height=Math.max(2,Math.min(100,v||0)*0.68)+'%';
+    if(v==null)bar.style.background='var(--stroke)';
+    col.append(v==null?'—':v+'%',bar,date.toLocaleDateString(LOC(),{weekday:'short'}));
+    chart.append(col);
+  }
+}
 function render(){
   Object.keys(_c).forEach(k=>delete _c[k]);
   applyModules();
@@ -1571,7 +1621,7 @@ function render(){
   $('debtVal').textContent=fmt(Math.round(totalDebtNow()));
   renderNotifBadge(); updateBadgeReady();
   applyLang();
-  applyTab(); updateHdrMenu();
+  renderPulse(); applyTab(); updateHdrMenu();
 }
 function buildNotifs(){const tk=todayKey(),d=getDay(tk),S=state.settings;const todo=[],over=[],pen=[];
   if(d.water<S.waterGoal)todo.push(`💧 Вода — лишилось ${S.waterGoal-d.water} мл`);
