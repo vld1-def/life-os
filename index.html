@@ -330,81 +330,7 @@
     .water-btns button.sm{padding:6px 8px; font-size:11px}
   }
 </style>
-<style>
-:root{--bg:#080a0c;--stroke:#292e32;--stroke-top:#353b40;--text:#f4f6f7;--muted:#9da7ae;--green:#bdff33;--cyan:#38e5d3;--purple:#b3a3ff;--radius:18px}
-body{background:#080a0c;color:var(--text);font-variant-numeric:tabular-nums}
-.blobs{display:none}
-.glass.card,.gate-inner,dialog{background:#121518;border:1px solid var(--stroke);box-shadow:none;backdrop-filter:none}
-button.acc{background:var(--green);color:#101500;border-color:transparent;font-weight:750}
-button.acc:hover{background:#daff88;color:#111}
-input[type=checkbox]{accent-color:var(--green)}
-.pulse{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:15px}
-.pulse:has(.mod-off){grid-template-columns:repeat(2,minmax(0,1fr))}
-.pulse .card{min-width:0;margin:0}
-.pulse #taskInput{min-width:0;flex:1}
-.pulse #taskList{max-height:240px;overflow:auto;overflow-wrap:anywhere}
-.pulse .dial{display:grid;place-items:center;background:radial-gradient(circle,#26321955,transparent 72%);border:0;padding:5px}
-#meter{width:min(240px,100%);aspect-ratio:1;display:grid;place-content:center;justify-items:center;position:relative;gap:6px}
-#meter:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--green) var(--pct),#262c30 0);mask:radial-gradient(closest-side,transparent 83%,black 84%),repeating-conic-gradient(transparent 0 2deg,black 2deg 30deg);mask-composite:intersect}
-#meter small,#meter span{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
-#meter strong{font-size:48px;letter-spacing:-2px;line-height:1.1}
-#seven{display:flex;height:172px;gap:6px;align-items:stretch}
-#seven div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:7px;font-size:11px;color:var(--muted)}
-#seven i{width:70%;max-width:28px;border-radius:5px 5px 1px 1px;background:linear-gradient(var(--cyan),#106a67)}
-#seven div:last-child i{background:var(--green)}
-#seven div:last-child{color:var(--green)}
-@media(max-width:900px){.pulse,.pulse:has(.mod-off){grid-template-columns:1fr;gap:10px}.pulse .dial{order:0}.pulse [data-mod=tasks]{order:1}.pulse .trend{order:2}#meter{width:185px}#seven{height:120px}.pulse:has(.dial.tab-off){display:none}}
-</style><style>
-.glass::before,.layout h2 .dot,.pulse .dot{display:none}
-#app header .pill{background:none;border:none;box-shadow:none;min-width:0;padding:5px 10px}
-#app header .big{font-size:18px}
-#app header .lbl{font-size:10px}
-#app header h1:before{content:"";display:inline-block;width:8px;height:1em;transform:skew(-25deg);margin-right:19px;vertical-align:middle;background:var(--green);box-shadow:11px 0 var(--green)}
-.hdr-actions button.acc{background:#181c20;color:white;border:1px solid var(--stroke)}
-.card.tab-off,.pulse:has(.dial.tab-off),#quick:empty{display:none!important}
-#app .layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,465px),1fr));align-items:start}
-.layout .main,.layout .side{display:contents}
-.layout .card{min-width:0;order:var(--o,10)}
-.layout [data-tab=progress],.layout [data-tab=finance]{grid-column:1/-1}
-.layout .card,.pulse .card:not(.dial){border-radius:16px;background:linear-gradient(135deg,#15191d,#0e1114);border:1px solid #272d31}
-#app .card h2{font-size:17px;text-transform:none;color:var(--text);letter-spacing:-.4px}
-.layout .row{padding:13px 0}.pulse .todo{padding:8px 0}
-.layout .bar{height:6px;background:#292f36}
-.layout .row .bar i,.layout #waterBar{background:var(--cyan)!important}
-.layout [data-mod=activity] .row .bar i{background:var(--green)!important}
-.pulse .check{border-radius:6px}
-.pulse .check.on{background:var(--green);color:#111;border-color:transparent}
-#quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:0 0 16px;padding:0}
-#quick button{--ink:var(--green);padding:18px 20px;text-align:left;background:linear-gradient(155deg,#191e22,#0f1215);border:1px solid #30363a;border-radius:16px;color:white}
-#quick button:nth-child(even){--ink:var(--cyan)}
-#quick button:hover{border-color:var(--ink)}
-#quick span{display:flex;align-items:center;gap:9px;font-size:16px;margin-bottom:12px}
-#quick b{margin-left:auto;color:var(--muted)}
-#quick svg{width:22px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
-#quick strong{font-size:34px;letter-spacing:-1.4px}
-#quick small{font-size:15px;color:#a9b6c0}
-.mini{display:flex;gap:5px;height:28px;align-items:end;margin-top:13px}
-.mini i{flex:1;border-radius:3px;background:var(--ink);opacity:.45}
-.mini i:last-child{opacity:1}
-@media(min-width:901px){
-#bottomNav{display:flex;gap:8px;padding:0 0 14px;margin-bottom:20px;border-bottom:1px solid var(--stroke)}
-#bottomNav button{display:flex;align-items:center;gap:9px;background:transparent;border:none;color:#b9c1ca;padding:10px 18px}
-#bottomNav button.on{background:var(--green);color:#0a0c0e}
-#bottomNav .ni{display:flex}
-#bottomNav .ni svg{width:18px;height:18px}
-.mobile-only[data-tab=more]{display:block}
-}
-@media(max-width:900px){
-#quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-#quick button{padding:13px}
-#quick span{font-size:14px;margin-bottom:6px}
-#quick strong{font-size:25px}
-#app header .pill{padding:4px}
-#app .top-stats{flex-wrap:wrap}
-.pulse .trend{order:3}#seven{height:98px}
-#bottomNav .navbtn.on{color:var(--green);background:#baff3112}
-}
-</style></head>
+</head>
 <body>
 <div class="blobs"><i></i><i></i><i></i></div>
 
@@ -442,7 +368,7 @@ input[type=checkbox]{accent-color:var(--green)}
     <div class="glass pill" onclick="openStreakDlg()" style="cursor:pointer" title="Розбір серії — які дні зарахувались"><div class="big neon-purple" id="streakVal">0</div><div class="lbl">🔥 серія</div></div>
     <div class="glass pill" onclick="showDayTipEl(todayKey(),this)" style="cursor:pointer" title="Розклад балу за сьогодні"><div class="big neon-cyan" id="scoreVal">0%</div><div class="lbl">⭐ бал дня</div></div>
     <div class="glass pill" id="lvlPill" onclick="openXP()" style="cursor:pointer"><div class="big neon-green" id="lvlVal">1</div><div class="lbl">📈 рівень</div><div class="xp-bar"><i id="xpFill"></i></div></div>
-    <div class="glass pill" data-mod="finance"><div class="big neon-red" id="debtVal">0</div><div class="lbl">💳 борг</div></div>
+    <div class="glass pill"><div class="big neon-red" id="debtVal">0</div><div class="lbl">💳 борг</div></div>
     <div class="flex">
       <div class="glass pill" style="min-width:auto;padding:11px" title="Синхронізація: зелений — збережено, жовтий — зберігаю, червоний — немає зв'язку"><span class="sync-dot" id="syncDot"></span></div>
       <div class="hdr-actions flex">
@@ -468,27 +394,7 @@ input[type=checkbox]{accent-color:var(--green)}
     </div>
   </div>
 </header>
-<nav id="bottomNav">
-  <button class="navbtn" data-t="today" onclick="setMobTab('today')"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 3v3M16 3v3"/><path d="M8.5 14.5l2 2 4-4.5"/></svg></span><span>Сьогодні</span></button>
-  <button class="navbtn" data-t="progress" onclick="setMobTab('progress')"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v15a1 1 0 0 0 1 1h15"/><path d="M7.5 14.5l3.5-4 3 2.5 4.5-5.5"/></svg></span><span>Прогрес</span></button>
-  <button class="navbtn" data-t="finance" onclick="setMobTab('finance')"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H17a1 1 0 0 1 1 1v1.5"/><rect x="3" y="7.5" width="18" height="12" rx="2.5"/><circle cx="16.5" cy="13.5" r="1.4" fill="currentColor" stroke="none"/></svg></span><span>Фінанси</span></button>
-  <button class="navbtn" data-t="more" onclick="setMobTab('more')"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span><span>Ще</span></button>
-</nav>
 
-<button id="historyDay" class="hidden" style="margin-bottom:14px;color:var(--yellow)" onclick="selectDay(todayKey())"></button>
-<section class="pulse">
-  <div class="glass card" data-mod="tasks" data-tab="today">
-    <h2><span class="dot" style="background:var(--purple)"></span>Мої цілі / таски</h2>
-    <div class="flex" style="margin-bottom:8px">
-      <input id="taskInput" placeholder="Нова ціль..." onkeydown="if(event.key==='Enter')addTask()">
-      <button class="acc sm" onclick="addTask()">+</button>
-    </div>
-    <div id="taskList"></div>
-  </div>
-<div class="glass card dial" data-tab="today"><div id="meter"><small id="meterLabel"></small><strong id="meterValue"></strong><span id="meterCaption"></span></div></div>
-<div class="glass card trend" data-tab="today"><h2 id="trendTitle"></h2><div id="seven"></div></div>
-</section>
-<section id="quick" class="card" data-tab="today"></section>
 <div class="layout">
  <div class="main">
   <!-- ПРОГРЕС -->
@@ -622,7 +528,14 @@ input[type=checkbox]{accent-color:var(--green)}
   </div>
 
   <!-- ТАСКИ -->
-
+  <div class="glass card" data-mod="tasks" data-tab="today">
+    <h2><span class="dot" style="background:var(--purple)"></span>Мої цілі / таски</h2>
+    <div class="flex" style="margin-bottom:8px">
+      <input id="taskInput" placeholder="Нова ціль..." onkeydown="if(event.key==='Enter')addTask()">
+      <button class="acc sm" onclick="addTask()">+</button>
+    </div>
+    <div id="taskList"></div>
+  </div>
 
   <!-- МЕНЮ (моб.) -->
   <div class="glass card mobile-only" data-tab="more">
@@ -649,7 +562,12 @@ input[type=checkbox]{accent-color:var(--green)}
  </div>
 </div>
 
-
+<nav id="bottomNav">
+  <button class="navbtn" data-t="today" onclick="setMobTab('today')"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 3v3M16 3v3"/><path d="M8.5 14.5l2 2 4-4.5"/></svg></span><span>Сьогодні</span></button>
+  <button class="navbtn" data-t="progress" onclick="setMobTab('progress')"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v15a1 1 0 0 0 1 1h15"/><path d="M7.5 14.5l3.5-4 3 2.5 4.5-5.5"/></svg></span><span>Прогрес</span></button>
+  <button class="navbtn" data-t="finance" onclick="setMobTab('finance')"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H17a1 1 0 0 1 1 1v1.5"/><rect x="3" y="7.5" width="18" height="12" rx="2.5"/><circle cx="16.5" cy="13.5" r="1.4" fill="currentColor" stroke="none"/></svg></span><span>Фінанси</span></button>
+  <button class="navbtn" data-t="more" onclick="setMobTab('more')"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span><span>Ще</span></button>
+</nav>
 </div>
 
 <dialog id="settings">
@@ -978,12 +896,12 @@ let curTab=localStorage.getItem('lifeos_tab')||'today';
 function isMobileNav(){return window.matchMedia('(max-width:900px)').matches;}
 function setMobTab(t){curTab=t;localStorage.setItem('lifeos_tab',t);applyTab();window.scrollTo({top:0,behavior:'smooth'});}
 function applyTab(){
-  const avail={};
+  const mob=isMobileNav(),avail={};
   document.querySelectorAll('.card[data-tab]').forEach(el=>{if(!el.classList.contains('mod-off'))avail[el.dataset.tab]=true;});
-  if(!avail[curTab])curTab='today';
+  if(mob&&!avail[curTab])curTab='today';
   const nav=$('bottomNav');
   if(nav)nav.querySelectorAll('.navbtn').forEach(b=>{const t=b.dataset.t;b.style.display=avail[t]?'':'none';b.classList.toggle('on',t===curTab);});
-  document.querySelectorAll('.card[data-tab]').forEach(el=>{el.classList.toggle('tab-off',el.dataset.tab!==curTab);});
+  document.querySelectorAll('.card[data-tab]').forEach(el=>{el.classList.toggle('tab-off',mob&&el.dataset.tab!==curTab);});
 }
 function toggleHdrMenu(e){if(e)e.stopPropagation();const m=$('hdrMenu');if(!m)return;const open=!m.classList.contains('on');m.classList.toggle('on',open);
   if(open){const btn=(e&&e.currentTarget)||m.parentElement.querySelector('button');const r=btn.getBoundingClientRect();const w=Math.min(220,innerWidth-16);m.style.position='fixed';m.style.top=(r.bottom+8)+'px';m.style.left='auto';m.style.width=w+'px';m.style.right=Math.max(8,innerWidth-r.right)+'px';}}
@@ -1549,7 +1467,7 @@ function addLimitToday(id,n){const d=getDay(activeDay());d.limits[id]=Math.max(0
 function streakMin(){return PROFILE==='bodia'?100:80;} // мінімальний % дня для стріку: Бодя суворіший — 100%
 function computeStreak(){const MIN=streakMin();let s=0,d=new Date();for(let i=0;i<400;i++){const k=dayKey(d);if(state.restDays&&state.restDays[k]){s++;d.setDate(d.getDate()-1);continue;}const sc=dayScore(k);if(sc!=null&&sc>=MIN)s++;else if(k!==todayKey())break;d.setDate(d.getDate()-1);}return s;}
 function toggleRest(){if(!state.restDays)state.restDays={};const k=activeDay();if(state.restDays[k])delete state.restDays[k];else state.restDays[k]=true;save();toast((state.restDays[k]?'🛡 Вихідний — ':'Знято вихідний — ')+(k===todayKey()?'сьогодні':k));}
-function selectDay(k){if(k>todayKey())return;selDay=(k===todayKey())?null:k;setMobTab('today');render();const dt=new Date(k+'T00:00:00');toast(k===todayKey()?'Сьогодні':('✏️ Редагуєш '+dt.toLocaleDateString(LOC(),{day:'numeric',month:'long'})+' — дата вгорі'));}
+function selectDay(k){if(k>todayKey())return;selDay=(k===todayKey())?null:k;render();const dt=new Date(k+'T00:00:00');toast(k===todayKey()?'Сьогодні':('✏️ Редагуєш '+dt.toLocaleDateString(LOC(),{day:'numeric',month:'long'})+' — тапни сьогоднішній день, щоб повернутись'));}
 
 function compRatio(c){ // частка балу пункту (без обмеження зверху); ліміти дають бонус за «під нормою»
   if(c.kind==='limit'){const mx=c.mx;if(mx<=0)return c.v<=0?1:0;return c.v<=mx?1+(1-c.v/mx)*0.5:Math.max(0,1-(c.v-mx)/mx);}
@@ -1585,52 +1503,6 @@ function dayTipHTML(k){
 }
 
 /* ===== РЕНДЕР ===== */
-function renderQuick(){
-  const en=lang==='en', root=$('quick'), id=stepsCounterId(), day=activeDay();
-  root.replaceChildren();
-  const dates=Array.from({length:7},(_,i)=>{
-    const date=new Date(day+'T12:00:00'); date.setDate(date.getDate()+i-6);return dayKey(date);
-  });
-  function tile(module,title,unit,read,path){
-    if(!mod(module))return;
-    const vals=dates.map(k=>read(peekDay(k),k));
-    const current=vals[6],max=Math.max(1,...vals.map(v=>v||0));
-    const b=document.createElement('button'); b.type='button';
-    const value=current==null?'—':current.toLocaleString(LOC(),{maximumFractionDigits:2});
-    b.innerHTML='<span><svg viewBox="0 0 24 24"><path d="'+path+'"/></svg>'+title+'<b>↗</b></span><strong>'+value+'</strong> <small>'+unit+'</small><div class="mini"></div>';
-    vals.forEach(v=>{const bar=document.createElement('i');bar.style.height=Math.max(2,26*(v||0)/max)+'px';if(!v)bar.style.background='#30383a';b.lastChild.append(bar)});
-    b.onclick=()=>document.querySelector('.layout [data-mod="'+module+'"]').scrollIntoView({block:'center'});
-    root.append(b);
-  }
-  tile('sleep',en?'Sleep':'Сон',en?'h':'год',(_,k)=>sleepHours(k)||null,'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z');
-  tile('water',en?'Water':'Вода',en?'L':'л',d=>d.water/1000,'M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2Z');
-  if(id)tile('counters',en?'Steps':'Кроки','',d=>d.counters?.[id]??null,'M2 13h5l3-9 4 16 3-10 2 3h3');
-  tile('weight',en?'Weight':'Вага',en?'kg':'кг',d=>d.weight||null,'M4 4H20V20H4ZM8 9Q12 5 16 9M12 12l2-4');
-}
-function renderPulse(){
-  renderQuick();
-  $('historyDay').classList.toggle('hidden',!selDay);
-  $('historyDay').textContent=(lang==='en'?'Editing ':'Редагування ')+activeDay()+(lang==='en'?' · Return to today':' · Повернутись до сьогодні');
-  const en=lang==='en', tasks=state.tasks, today=activeDay();
-  const count=mod('tasks')&&tasks.length>0;
-  const done=tasks.filter(t=>t.done).length;
-  const score=dayScore(today);
-  const pct=count?100*done/tasks.length:score;
-  $('meter').style.setProperty('--pct',Math.max(0,Math.min(100,pct||0))+'%');
-  $('meterLabel').textContent=count?(en?'Tasks':'Завдання'):(en?'Today':'Сьогодні');
-  $('meterValue').textContent=count?done+' / '+tasks.length:score==null?'—':score+'%';
-  $('meterCaption').textContent=count?(en?'Completed':'Виконано'):(en?'Day score':'Бал дня');
-  $('trendTitle').textContent=en?'Day score · 7 days':'Бал дня · 7 днів';
-  const chart=$('seven');chart.replaceChildren();
-  for(let i=6;i>=0;i--){
-    const date=new Date(today+'T12:00:00');date.setDate(date.getDate()-i);
-    const k=dayKey(date),v=dayScore(k),col=document.createElement('div'),bar=document.createElement('i');
-    bar.style.height=Math.max(2,Math.min(100,v||0)*0.68)+'%';
-    if(v==null)bar.style.background='var(--stroke)';
-    col.append(v==null?'—':v+'%',bar,date.toLocaleDateString(LOC(),{weekday:'short'}));
-    chart.append(col);
-  }
-}
 function render(){
   Object.keys(_c).forEach(k=>delete _c[k]);
   applyModules();
@@ -1699,7 +1571,7 @@ function render(){
   $('debtVal').textContent=fmt(Math.round(totalDebtNow()));
   renderNotifBadge(); updateBadgeReady();
   applyLang();
-  renderPulse(); applyTab(); updateHdrMenu();
+  applyTab(); updateHdrMenu();
 }
 function buildNotifs(){const tk=todayKey(),d=getDay(tk),S=state.settings;const todo=[],over=[],pen=[];
   if(d.water<S.waterGoal)todo.push(`💧 Вода — лишилось ${S.waterGoal-d.water} мл`);
